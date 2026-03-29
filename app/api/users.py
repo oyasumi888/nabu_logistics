@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.api.deps import get_current_user
 from app.core.security import get_password_hash
 from app.db.session import get_db
 from app.models.domain import Usuario
@@ -29,3 +30,8 @@ def register_user(user_in: UserCreate, db: Session = Depends(get_db)) -> UserRes
         ) from None
     db.refresh(db_user)
     return db_user
+
+
+@router.get("/me", response_model=UserResponse)
+def read_me(current_user: Usuario = Depends(get_current_user)) -> UserResponse:
+    return current_user

@@ -46,6 +46,11 @@ class Settings(BaseSettings):
         description="Secret key for JWT signing (SECRET_KEY)",
         validation_alias="SECRET_KEY",
     )
+    access_token_expire_minutes: int = Field(
+        default=30,
+        description="JWT access token lifetime in minutes (ACCESS_TOKEN_EXPIRE_MINUTES)",
+        validation_alias="ACCESS_TOKEN_EXPIRE_MINUTES",
+    )
 
     @computed_field  # type: ignore[prop-decorator]
     @property

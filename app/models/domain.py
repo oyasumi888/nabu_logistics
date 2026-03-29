@@ -69,10 +69,10 @@ class TokenAcceso(Base):
     codigo: Mapped[str] = mapped_column("Codigo", String(6), nullable=False)
     fecha_creacion: Mapped[datetime | None] = mapped_column(
         "Fecha_Creacion",
-        DateTime,
+        DateTime(timezone=True),
         server_default=text("CURRENT_TIMESTAMP"),
     )
-    fecha_expiracion: Mapped[datetime] = mapped_column("Fecha_Expiracion", DateTime, nullable=False)
+    fecha_expiracion: Mapped[datetime] = mapped_column("Fecha_Expiracion", DateTime(timezone=True), nullable=False)
     usado: Mapped[bool] = mapped_column("Usado", Boolean, default=False)
 
     usuario: Mapped["Usuario | None"] = relationship(back_populates="tokens_acceso")
